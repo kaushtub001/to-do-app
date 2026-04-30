@@ -1,0 +1,128 @@
+/* ═══════════════════════════════════════════════════
+   Taskflow — Style Sheet
+   Dark glassmorphic task manager with modern aesthetics
+   ═══════════════════════════════════════════════════ */
+
+/* ── Design Tokens ── */
+:root {
+  --clr-bg: #0f0f1a;
+  --clr-surface: rgba(255,255,255,0.04);
+  --clr-surface-alt: rgba(255,255,255,0.07);
+  --clr-border: rgba(255,255,255,0.08);
+  --clr-border-focus: rgba(139,92,246,0.5);
+  --clr-text: #e4e4f0;
+  --clr-text-muted: #8888a4;
+  --clr-text-dim: #55556e;
+  --clr-accent: #8b5cf6;
+  --clr-accent-glow: rgba(139,92,246,0.25);
+  --clr-accent-hover: #a78bfa;
+  --clr-success: #34d399;
+  --clr-danger: #f87171;
+  --clr-danger-bg: rgba(248,113,113,0.1);
+  --ff-base: 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.35);
+  --shadow-btn: 0 2px 10px rgba(139,92,246,0.35);
+  --ease-out: cubic-bezier(0.22,1,0.36,1);
+  --t-fast: 0.2s;
+  --t-normal: 0.35s;
+}
+
+/* ── Reset ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--ff-base);background:var(--clr-bg);color:var(--clr-text);min-height:100dvh;display:flex;justify-content:center;align-items:flex-start;padding:48px 20px 80px;overflow-x:hidden;position:relative}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit;border:none;outline:none;background:none;color:inherit}
+
+/* ── Ambient Blobs ── */
+.bg-blob{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;animation:blobFloat 18s ease-in-out infinite alternate}
+.bg-blob--1{width:480px;height:480px;background:rgba(139,92,246,0.12);top:-120px;left:-60px}
+.bg-blob--2{width:400px;height:400px;background:rgba(52,211,153,0.08);bottom:-100px;right:-80px;animation-delay:-8s}
+@keyframes blobFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.12)}}
+
+/* ── App Card ── */
+.app{position:relative;z-index:1;width:100%;max-width:520px;background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius-lg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:var(--shadow-card);padding:36px 28px 28px;display:flex;flex-direction:column;gap:24px}
+
+/* ── Header ── */
+.app__header{text-align:center}
+.app__brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+.app__logo{font-size:1.6rem;color:var(--clr-accent);animation:logoPulse 3s ease-in-out infinite}
+@keyframes logoPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.15)}}
+.app__title{font-size:1.75rem;font-weight:700;letter-spacing:-0.5px;background:linear-gradient(135deg,var(--clr-text),var(--clr-accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.app__tagline{font-size:.85rem;color:var(--clr-text-muted);font-weight:400}
+
+/* ── Task Input ── */
+.task-input{display:flex;gap:10px}
+.task-input__field{flex:1;height:48px;padding:0 18px;font-size:.95rem;background:var(--clr-surface-alt);border:1px solid var(--clr-border);border-radius:var(--radius-md);color:var(--clr-text);transition:border-color var(--t-fast) var(--ease-out),box-shadow var(--t-fast) var(--ease-out)}
+.task-input__field::placeholder{color:var(--clr-text-dim)}
+.task-input__field:focus{border-color:var(--clr-border-focus);box-shadow:0 0 0 3px var(--clr-accent-glow)}
+.task-input__field--shake{animation:shake .4s var(--ease-out)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.task-input__btn{width:48px;height:48px;flex-shrink:0;display:grid;place-items:center;background:var(--clr-accent);color:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-btn);transition:background var(--t-fast) var(--ease-out),transform var(--t-fast) var(--ease-out),box-shadow var(--t-fast) var(--ease-out)}
+.task-input__btn:hover{background:var(--clr-accent-hover);transform:translateY(-1px);box-shadow:0 4px 16px rgba(139,92,246,0.45)}
+.task-input__btn:active{transform:translateY(0) scale(.96)}
+
+/* ── Filters ── */
+.filters{display:flex;gap:6px;background:var(--clr-surface-alt);border-radius:var(--radius-full);padding:4px}
+.filters__btn{flex:1;padding:8px 0;font-size:.8rem;font-weight:500;color:var(--clr-text-muted);border-radius:var(--radius-full);transition:color var(--t-fast) var(--ease-out),background var(--t-fast) var(--ease-out)}
+.filters__btn:hover{color:var(--clr-text)}
+.filters__btn--active{background:var(--clr-accent);color:#fff;box-shadow:var(--shadow-btn)}
+
+/* ── Task List ── */
+.task-list{display:flex;flex-direction:column;gap:8px;min-height:40px}
+
+/* ── Task Item ── */
+.task-item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--clr-surface-alt);border:1px solid var(--clr-border);border-radius:var(--radius-md);transition:background var(--t-fast) var(--ease-out),border-color var(--t-fast) var(--ease-out),opacity var(--t-normal) var(--ease-out),transform var(--t-normal) var(--ease-out)}
+.task-item--entering{animation:taskSlideIn .4s var(--ease-out) forwards}
+@keyframes taskSlideIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.task-item--exiting{animation:taskSlideOut .3s var(--ease-out) forwards}
+@keyframes taskSlideOut{to{opacity:0;transform:translateX(30px) scale(.95)}}
+.task-item:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12)}
+
+/* Custom Checkbox */
+.task-item__checkbox{position:relative;width:22px;height:22px;flex-shrink:0}
+.task-item__checkbox input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;z-index:2}
+.task-item__checkmark{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:2px solid var(--clr-text-dim);transition:background var(--t-fast) var(--ease-out),border-color var(--t-fast) var(--ease-out),transform var(--t-fast) var(--ease-out)}
+.task-item__checkbox input:checked+.task-item__checkmark{background:var(--clr-success);border-color:var(--clr-success)}
+.task-item__checkbox input:checked+.task-item__checkmark svg{opacity:1;transform:scale(1)}
+.task-item__checkmark svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;opacity:0;transform:scale(.6);transition:opacity var(--t-fast) var(--ease-out),transform var(--t-fast) var(--ease-out)}
+.task-item__checkbox input:hover+.task-item__checkmark{border-color:var(--clr-accent);transform:scale(1.08)}
+
+/* Task Text */
+.task-item__text{flex:1;font-size:.92rem;font-weight:450;line-height:1.4;color:var(--clr-text);transition:color var(--t-fast) var(--ease-out);word-break:break-word}
+.task-item--completed .task-item__text{color:var(--clr-text-dim);text-decoration:line-through;text-decoration-thickness:1.5px}
+
+/* Delete Button */
+.task-item__delete{width:30px;height:30px;flex-shrink:0;display:grid;place-items:center;border-radius:var(--radius-sm);color:var(--clr-text-dim);opacity:0;transition:opacity var(--t-fast) var(--ease-out),color var(--t-fast) var(--ease-out),background var(--t-fast) var(--ease-out),transform var(--t-fast) var(--ease-out)}
+.task-item:hover .task-item__delete{opacity:1}
+.task-item__delete:hover{color:var(--clr-danger);background:var(--clr-danger-bg);transform:scale(1.1)}
+.task-item__delete svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none}
+
+/* ── Empty State ── */
+.empty-state{text-align:center;padding:32px 16px;animation:fadeIn .5s var(--ease-out)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.empty-state__icon{font-size:2.5rem;display:block;margin-bottom:12px;opacity:.5}
+.empty-state__text{font-size:.88rem;color:var(--clr-text-dim);line-height:1.5}
+
+/* ── Footer ── */
+.app__footer{display:flex;align-items:center;justify-content:space-between;padding-top:4px}
+.app__counter{font-size:.78rem;color:var(--clr-text-muted);font-weight:500}
+.app__clear-btn{font-size:.78rem;font-weight:500;color:var(--clr-text-dim);padding:6px 12px;border-radius:var(--radius-sm);transition:color var(--t-fast) var(--ease-out),background var(--t-fast) var(--ease-out)}
+.app__clear-btn:hover{color:var(--clr-danger);background:var(--clr-danger-bg)}
+
+/* ── Responsive ── */
+@media(max-width:480px){
+  body{padding:24px 12px 60px}
+  .app{padding:28px 18px 22px;border-radius:var(--radius-md)}
+  .app__title{font-size:1.45rem}
+  .task-input__field{height:44px;font-size:.9rem;padding:0 14px}
+  .task-input__btn{width:44px;height:44px}
+  .task-item{padding:12px 14px}
+  .task-item__delete{opacity:.6}
+}
+@media(max-width:360px){.filters__btn{font-size:.72rem}}
