@@ -12,12 +12,11 @@
 </head>
 <body>
 
-  <!-- Ambient background blobs for visual depth -->
   <div class="bg-blob bg-blob--1" aria-hidden="true"></div>
   <div class="bg-blob bg-blob--2" aria-hidden="true"></div>
 
   <main class="app" id="app">
-    <!-- ── Header ── -->
+
     <header class="app__header">
       <div class="app__brand">
         <span class="app__logo" aria-hidden="true">✦</span>
@@ -26,7 +25,6 @@
       <p class="app__tagline">Organize your day, one task at a time.</p>
     </header>
 
-    <!-- ── Task Input ── -->
     <form class="task-input" id="task-form" autocomplete="off">
       <input
         type="text"
@@ -37,7 +35,7 @@
         aria-label="New task description"
       />
       <button type="submit" class="task-input__btn" id="add-task-btn" aria-label="Add task">
-        <!-- Plus icon SVG -->
+
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
           <line x1="12" y1="5" x2="12" y2="19"></line>
           <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -45,23 +43,19 @@
       </button>
     </form>
 
-    <!-- ── Filters ── -->
     <nav class="filters" id="filters" aria-label="Task filters">
       <button class="filters__btn filters__btn--active" data-filter="all" id="filter-all">All</button>
       <button class="filters__btn" data-filter="pending" id="filter-pending">Pending</button>
       <button class="filters__btn" data-filter="completed" id="filter-completed">Completed</button>
     </nav>
 
-    <!-- ── Task List ── -->
     <ul class="task-list" id="task-list" role="list" aria-label="Task list"></ul>
 
-    <!-- ── Empty State ── -->
     <div class="empty-state" id="empty-state" hidden>
       <span class="empty-state__icon" aria-hidden="true">📋</span>
       <p class="empty-state__text" id="empty-state-text">No tasks yet — add one above!</p>
     </div>
 
-    <!-- ── Footer / Counter ── -->
     <footer class="app__footer" id="app-footer">
       <span class="app__counter" id="task-counter">0 tasks left</span>
       <button class="app__clear-btn" id="clear-completed-btn" hidden>Clear completed</button>
